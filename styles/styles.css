@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --font-family: Roboto, sans-serif;
+    --primary-color: #fff;
+    --secondary-color: gray;
+}
+
+body {
+    font-family: var(--font-family);
+}
+
+h1 {
+ text-align: center;
+ background-color: rgb(29, 45, 80);
+ color: #fff;
+ margin: 0;
+ margin-bottom: 50px;
+ box-shadow: 0 0 5px 5px rgb(30, 95, 116);
+}
+
+#resultContainer {
+    margin-top: 10px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 5px 5px 5px #133B5C;
+    background: rgba(252, 218, 183, 30%);
+    margin-bottom: 30px;
+    padding: 5px;
+}
+
+#year {
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    background-color: rgb(29, 45, 80);
+    color: var(--primary-color);
+    box-shadow: 0 0 5px 5px rgb(30, 95, 116);
+}

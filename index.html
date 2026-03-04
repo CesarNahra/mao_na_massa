@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="./styles/styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <header>
+        <h1>That's my Handmade Project for IFSC - Mobile Programming (PDM)</h1>
+    </header>
+
+    <main>
+        <div class="container">
+            <label for="height">Height (m): </label>
+            <input type="number" name="height" id="height" min="0" step=".01" placeholder="Type your height" required> <br> <br>
+            
+            <label for="weight">Weight (kg): </label>
+            <input type="number" name="weight" id="weight" min="0" step=".01" placeholder="Type your weight" required> <br> <br>
+
+            <button id="btnSend">Send data to preview your BMI</button>
+        </div>
+        <div id="resultContainer">
+            <p id="resultValue"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year">2026</span> BMI Calculator. All rights reserved.</p>
+    </footer>
+    <script src="./scripts/scripts.js">
+        if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                .then(reg => console.log('Service Worker registered!', reg))
+                .catch(err => console.error('Error to register:', err));
+            });
+        }
+    </script>
+</body>
+</html>
