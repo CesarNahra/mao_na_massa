@@ -12,11 +12,19 @@ body {
 
 h1 {
  text-align: center;
- background-color: rgb(29, 45, 80);
- color: #fff;
+ background-color: aliceblue;
+ color: var(--primary-color);
  margin: 0;
  margin-bottom: 50px;
  box-shadow: 0 0 5px 5px rgb(30, 95, 116);
+}
+
+#btnSend {
+    padding: 10px;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+    background-color: aliceblue;
 }
 
 #resultContainer {
@@ -35,7 +43,7 @@ h1 {
 
 footer {
     text-align: center;
-    background-color: rgb(29, 45, 80);
-    color: var(--primary-color);
+    background-color: aliceblue;
+    color: var(--secondary-color);
     box-shadow: 0 0 5px 5px rgb(30, 95, 116);
 }

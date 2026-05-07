@@ -8,16 +8,16 @@ function sendData() {
 
     fetch(api).then(response => response.json()).then(data => {
         resultValue.innerHTML = `
-                <h2>Your data</h2>
-                <p>Your height: <strong>${data.height} m</strong></p>
-                <p>Your weight: <strong>${data.weight} kg</strong></p>
-                <p>Result: <strong>${data.bmi} kg/m2</strong></p>
-                <p>Classification: <strong>${data.Category}</strong></p>
+                <h2>Seus dados</h2>
+                <p>Altura: <strong>${data.height} m</strong></p>
+                <p>Peso: <strong>${data.weight} kg</strong></p>
+                <p>Resultado: <strong>${data.bmi} kg/m2</strong></p>
+                <p>Classificação: <strong>${data.Category}</strong></p>
             `;
             console.log(data);
     })
     .catch(error => {
-        resultValue.innerHTML = "Error fetching data.";
+        resultValue.innerHTML = "Erro ao carregar dados";
         console.error("Error:", error);
     });
 }
