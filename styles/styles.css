@@ -1,49 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
 
-:root {
-    --font-family: Roboto, sans-serif;
-    --primary-color: #fff;
-    --secondary-color: gray;
+body{
+    font-family: 'Roboto', sans-serif;
+    background:#f4f6f8;
 }
 
-body {
-    font-family: var(--font-family);
+#resultContainer{
+    background:#fff8e7;
 }
 
-h1 {
- text-align: center;
- background-color: aliceblue;
- color: var(--primary-color);
- margin: 0;
- margin-bottom: 50px;
- box-shadow: 0 0 5px 5px rgb(30, 95, 116);
-}
-
-#btnSend {
-    padding: 10px;
-    font-weight: bold;
-    border-radius: 5px;
-    border: none;
-    background-color: aliceblue;
-}
-
-#resultContainer {
-    margin-top: 10px;
-    text-align: center;
-    border-radius: 10px;
-    box-shadow: 5px 5px 5px #133B5C;
-    background: rgba(252, 218, 183, 30%);
-    margin-bottom: 30px;
-    padding: 5px;
-}
-
-#year {
-    font-weight: bold;
-}
-
-footer {
-    text-align: center;
-    background-color: aliceblue;
-    color: var(--secondary-color);
-    box-shadow: 0 0 5px 5px rgb(30, 95, 116);
+.list-group-item{
+    font-size:0.9rem;
 }
