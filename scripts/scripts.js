@@ -5,6 +5,23 @@ const clearHistoryBtn = document.getElementById("clearHistory");
 
 let chart;
 
+function saveToAPI(data) {
+
+    fetch("http://localhost:3000/history", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.error(error));
+}
+
 function saveToLocalStorage(data) {
 
     let history = JSON.parse(localStorage.getItem("bmiHistory")) || [];
@@ -16,28 +33,36 @@ function saveToLocalStorage(data) {
 
 function loadHistory() {
 
-    let history = JSON.parse(localStorage.getItem("bmiHistory")) || [];
+    fetch("http://localhost:3000/history")
 
-    historyList.innerHTML = "";
+        .then(response => response.json())
 
-    history.slice().reverse().forEach(item => {
+        .then(history => {
 
-        let li = document.createElement("li");
+            historyList.innerHTML = "";
 
-        li.className = "list-group-item";
+            history
+                .slice()
+                .reverse()
+                .forEach(item => {
 
-        li.innerHTML = `
-            <strong>${item.date}</strong><br>
-            Altura: ${item.height} m |
-            Peso: ${item.weight} kg |
-            IMC: ${item.bmi} |
-            ${item.category}
-        `;
+                    let li = document.createElement("li");
 
-        historyList.appendChild(li);
-    });
+                    li.className = "list-group-item";
 
-    updateChart(history);
+                    li.innerHTML = `
+                        <strong>${item.date}</strong><br>
+                        Altura: ${item.height} m |
+                        Peso: ${item.weight} kg |
+                        IMC: ${item.bmi} |
+                        ${item.category}
+                    `;
+
+                    historyList.appendChild(li);
+                });
+
+            updateChart(history);
+        });
 }
 
 function updateChart(history) {
@@ -142,6 +167,8 @@ function sendData() {
 
             saveToLocalStorage(resultData);
 
+            saveToAPI(resultData);
+
             loadHistory();
         })
 
@@ -154,10 +181,10 @@ function sendData() {
 }
 
 function clearHistory() {
-
-    localStorage.removeItem("bmiHistory");
-
-    loadHistory();
+    fetch("http://localhost:3000/history", {
+        method: "DELETE"
+    })
+        .then(() => loadHistory());
 }
 
 btnSend.addEventListener("click", sendData);
