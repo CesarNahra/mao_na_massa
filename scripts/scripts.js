@@ -26,6 +26,32 @@ function toggleDarkMode(){
 
 }
 
+function saveToAPI(data) {
+
+    fetch("http://localhost:3000/history", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.error(error));
+}
+
+function saveToLocalStorage(data) {
+
+    let history = JSON.parse(localStorage.getItem("bmiHistory")) || [];
+
+    history.push(data);
+
+    localStorage.setItem("bmiHistory", JSON.stringify(history));
+}
+
 
 function renderHistory(history) {
 
@@ -268,6 +294,8 @@ function sendData() {
 
         .then(data => {
 
+            console.log("API IMC respondeu");
+
             resultValue.innerHTML = `
                 Altura: <strong>${data.height} m</strong><br>
                 Peso: <strong>${data.weight} kg</strong><br>
@@ -284,11 +312,20 @@ function sendData() {
                 category: data.Category
             };
 
+            console.log("Vai salvar LocalStorage");
+
             saveToLocalStorage(resultData);
+
+            console.log("Vai salvar API");
 
             saveToAPI(resultData);
 
+            console.log("Vai carregar histórico");
+
             loadHistory();
+
+            console.log("Terminou");
+
         })
 
         .catch(error => {
