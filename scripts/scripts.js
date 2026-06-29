@@ -2,33 +2,90 @@ const btnSend = document.getElementById("btnSend");
 const resultValue = document.getElementById("resultValue");
 const historyList = document.getElementById("historyList");
 const clearHistoryBtn = document.getElementById("clearHistory");
+const searchHistory = document.getElementById("searchHistory");
+const exportPDF = document.getElementById("exportPDF");
+const darkMode = document.getElementById("darkMode");
 
 let chart;
 
-function saveToAPI(data) {
+function toggleDarkMode(){
 
-    fetch("http://localhost:3000/history", {
+    document.body.classList.toggle(
+        "dark-mode"
+    );
 
-        method: "POST",
+    const enabled =
+        document.body.classList.contains(
+            "dark-mode"
+        );
 
-        headers: {
-            "Content-Type": "application/json"
-        },
+    localStorage.setItem(
+        "darkMode",
+        enabled
+    );
 
-        body: JSON.stringify(data)
-    })
-    .then(response => response.json())
-    .then(data => console.log(data))
-    .catch(error => console.error(error));
 }
 
-function saveToLocalStorage(data) {
 
-    let history = JSON.parse(localStorage.getItem("bmiHistory")) || [];
+function renderHistory(history) {
 
-    history.push(data);
+    historyList.innerHTML = "";
 
-    localStorage.setItem("bmiHistory", JSON.stringify(history));
+    history
+        .slice()
+        .reverse()
+        .forEach(item => {
+
+            let li = document.createElement("li");
+
+            li.className = "list-group-item";
+
+            li.innerHTML = `
+
+                <strong>${item.date}</strong><br>
+
+                Altura: ${item.height} m <br>
+
+                Peso: ${item.weight} kg <br>
+
+                IMC: ${item.bmi} <br>
+
+                Classificação: ${item.category}
+
+                <div class="text-end mt-3">
+
+                    <button
+                        class="btn btn-outline-danger btn-sm"
+                    >
+                        Excluir
+                    </button>
+
+                </div>
+
+            `;
+
+            const button = li.querySelector("button");
+
+            button.addEventListener("click", () => {
+
+                if(confirm("Deseja realmente excluir este item?")) {
+                    deleteHistoryItem(item.id);
+                }
+            });
+            historyList.appendChild(li);
+        });
+}
+
+function deleteHistoryItem(id) {
+
+    fetch(
+        `http://localhost:3000/history/${id}`,
+        {
+            method: "DELETE"
+        }
+    )
+    .then(() => loadHistory());
+
 }
 
 function loadHistory() {
@@ -39,30 +96,47 @@ function loadHistory() {
 
         .then(history => {
 
-            historyList.innerHTML = "";
-
-            history
-                .slice()
-                .reverse()
-                .forEach(item => {
-
-                    let li = document.createElement("li");
-
-                    li.className = "list-group-item";
-
-                    li.innerHTML = `
-                        <strong>${item.date}</strong><br>
-                        Altura: ${item.height} m |
-                        Peso: ${item.weight} kg |
-                        IMC: ${item.bmi} |
-                        ${item.category}
-                    `;
-
-                    historyList.appendChild(li);
-                });
+            renderHistory(history);
 
             updateChart(history);
+            updateDashboard(history);
         });
+}
+
+function filterHistory() {
+
+    const text =
+        searchHistory.value.toLowerCase();
+
+    let history =
+        JSON.parse(
+            localStorage.getItem("bmiHistory")
+        ) || [];
+
+    const filteredHistory = history.filter(item =>
+
+        item.date.toLowerCase().includes(text)
+
+        ||
+
+        item.category.toLowerCase().includes(text)
+
+        ||
+
+        item.height.toString().includes(text)
+
+        ||
+
+        item.weight.toString().includes(text)
+
+        ||
+
+        item.bmi.toString().includes(text)
+
+    );
+
+    renderHistory(filteredHistory);
+
 }
 
 function updateChart(history) {
@@ -111,6 +185,51 @@ function updateChart(history) {
             }
         }
     });
+}
+
+function updateDashboard(history) {
+
+    if (history.length === 0) {
+
+        document.getElementById("totalRequests").innerText = 0;
+        document.getElementById("lastBMI").innerText = "--";
+        document.getElementById("maxBMI").innerText = "--";
+        document.getElementById("minBMI").innerText = "--";
+        document.getElementById("averageBMI").innerText = "--";
+        document.getElementById("lastCategory").innerText = "--";
+
+        return;
+    }
+
+    const bmiValues = history.map(item => Number(item.bmi));
+
+    const total = history.length;
+
+    const max = Math.max(...bmiValues);
+
+    const min = Math.min(...bmiValues);
+
+    const average =
+        bmiValues.reduce((a, b) => a + b, 0) / total;
+
+    const last = history[history.length - 1];
+
+    document.getElementById("totalRequests").innerText = total;
+
+    document.getElementById("lastBMI").innerText =
+        last.bmi;
+
+    document.getElementById("maxBMI").innerText =
+        max.toFixed(1);
+
+    document.getElementById("minBMI").innerText =
+        min.toFixed(1);
+
+    document.getElementById("averageBMI").innerText =
+        average.toFixed(1);
+
+    document.getElementById("lastCategory").innerText =
+        last.category;
 }
 
 function validateInputs(height, weight) {
@@ -187,10 +306,127 @@ function clearHistory() {
         .then(() => loadHistory());
 }
 
+function exportHistoryPDF() {
+
+    const { jsPDF } = window.jspdf;
+
+    const pdf = new jsPDF();
+
+    let history =
+        JSON.parse(
+            localStorage.getItem("bmiHistory")
+        ) || [];
+
+    pdf.setFontSize(18);
+
+    pdf.text(
+        "Historico de IMC",
+        20,
+        20
+    );
+
+    pdf.setFontSize(12);
+
+    let y = 35;
+
+    history.forEach(item => {
+
+        pdf.text(
+
+            `Data: ${item.date}`,
+
+            20,
+
+            y
+
+        );
+
+        y += 8;
+
+        pdf.text(
+
+            `Altura: ${item.height} m`,
+
+            20,
+
+            y
+
+        );
+
+        y += 8;
+
+        pdf.text(
+
+            `Peso: ${item.weight} kg`,
+
+            20,
+
+            y
+
+        );
+
+        y += 8;
+
+        pdf.text(
+
+            `IMC: ${item.bmi}`,
+
+            20,
+
+            y
+
+        );
+
+        y += 8;
+
+        pdf.text(
+
+            `Categoria: ${item.category}`,
+
+            20,
+
+            y
+
+        );
+
+        y += 15;
+
+        if (y > 260) {
+
+            pdf.addPage();
+
+            y = 20;
+
+        }
+
+    });
+
+    pdf.save("historico-imc.pdf");
+
+}
+
+if(
+
+    localStorage.getItem("darkMode") === "true"
+
+){
+
+    document.body.classList.add(
+        "dark-mode"
+    );
+
+}
+
 btnSend.addEventListener("click", sendData);
 
 clearHistoryBtn.addEventListener("click", clearHistory);
 
 document.getElementById("year").innerText = new Date().getFullYear();
+
+searchHistory.addEventListener("input", filterHistory);
+
+exportPDF.addEventListener("click", exportHistoryPDF);
+
+darkMode.addEventListener("click", toggleDarkMode);
 
 loadHistory();

@@ -29,6 +29,17 @@
 
     <main class="container my-4">
 
+        <div class="d-flex justify-content-end mb-3">
+
+            <button
+                id="darkMode"
+                class="btn btn-dark"
+            >
+                🌙 Tema Escuro
+            </button>
+
+        </div>
+
         <div class="row justify-content-center">
 
             <div class="col-12 col-md-6 col-lg-4">
@@ -114,6 +125,74 @@
 
         <div class="row justify-content-center mt-4">
 
+        <div class="col-12 col-md-6 col-lg-4">
+
+            <div class="card shadow p-3">
+
+                <h5 class="text-center">
+                    Dashboard
+                </h5>
+
+                <div class="row text-center">
+
+                    <div class="col-6 mb-3">
+
+                        <h6>Total</h6>
+
+                        <p id="totalRequests">0</p>
+
+                    </div>
+
+                    <div class="col-6 mb-3">
+
+                        <h6>Último IMC</h6>
+
+                        <p id="lastBMI">--</p>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <h6>Maior IMC</h6>
+
+                        <p id="maxBMI">--</p>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <h6>Menor IMC</h6>
+
+                        <p id="minBMI">--</p>
+
+                    </div>
+
+                    <div class="col-6 mt-3">
+
+                        <h6>Média</h6>
+
+                        <p id="averageBMI">--</p>
+
+                    </div>
+
+                    <div class="col-6 mt-3">
+
+                        <h6>Classificação</h6>
+
+                        <p id="lastCategory">--</p>
+
+                    </div>
+
+                </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row justify-content-center mt-4">
+
             <div class="col-12 col-md-8 col-lg-6">
 
                 <div class="card p-3 shadow">
@@ -121,6 +200,17 @@
                     <h5 class="text-center">
                         Histórico
                     </h5>
+
+                    <div class="mb-3">
+
+                        <input
+                            type="text"
+                            id="searchHistory"
+                            class="form-control"
+                            placeholder="Pesquisar por data, peso, altura, IMC ou classificação"
+                        >
+
+                    </div>
 
                     <ul
                         id="historyList"
@@ -134,6 +224,17 @@
                             class="btn btn-danger"
                         >
                             Limpar histórico
+                        </button>
+
+                    </div>
+
+                    <div class="d-grid mt-2">
+
+                        <button
+                            id="exportPDF"
+                            class="btn btn-success"
+                        >
+                            Exportar Histórico em PDF
                         </button>
 
                     </div>
@@ -175,6 +276,8 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <script src="./scripts/scripts.js"></script>
 

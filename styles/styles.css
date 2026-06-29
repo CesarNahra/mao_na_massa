@@ -5,10 +5,78 @@ body{
     background:#f4f6f8;
 }
 
+.dark-mode{
+
+    background:#1b1b1b;
+
+    color:white;
+
+}
+
+.dark-mode .card{
+
+    background:#2c2c2c;
+
+    color:white;
+
+}
+
+.dark-mode footer{
+
+    background:#111;
+
+    color:white;
+
+}
+
+.dark-mode header{
+
+    background:#111 !important;
+
+}
+
+.dark-mode .list-group-item{
+
+    background:#333;
+
+    color:white;
+
+}
+
+.dark-mode input{
+
+    background:#444 !important;
+
+    color:white !important;
+
+}
+
+.dark-mode canvas{
+
+    background:white;
+
+    border-radius:10px;
+
+}
+
 #resultContainer{
     background:#fff8e7;
 }
 
 .list-group-item{
     font-size:0.9rem;
+    transition:.2s;
+
+}
+
+.list-group-item:hover{
+
+    transform:scale(1.01);
+
+}
+
+#searchHistory{
+
+    margin-bottom:10px;
+
 }
